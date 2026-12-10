@@ -1,0 +1,17 @@
+{
+  "name": "compost-offline-handoff",
+  "version": "1.0.0",
+  "private": true,
+  "description": "堆肥站断网登记 → 库房交接：容量受限下保住已确认交接、追加不覆盖、首访只读目录",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "playwright test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
+  }
+}

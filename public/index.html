@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>堆肥站 · 断网登记与库房交接</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>堆肥站 · 断网登记与库房交接</h1>
+    <div class="facts">
+      <span>堆区 <b id="zone-count">–</b></span>
+      <span>桌签 <b id="tag-count">–</b></span>
+      <span>可执行代码 <b id="code-bytes">–</b> 字节</span>
+      <span id="conn-status" class="conn" data-state="unknown">连接：检测中</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel" id="directory-panel">
+      <div class="panel-head">
+        <h2>堆区目录</h2>
+        <span id="directory-source" class="muted"></span>
+      </div>
+      <div id="zone-list" class="zone-grid" aria-live="polite"></div>
+      <p class="muted small">首访仅读取本目录，不载入各堆区桌签、批次明细。</p>
+    </section>
+
+    <section class="panel" id="zone-panel" hidden>
+      <div class="panel-head">
+        <h2 id="zone-title">堆区</h2>
+        <button type="button" id="back-btn" class="ghost">← 返回目录</button>
+      </div>
+      <div class="subhead">搬运批次</div>
+      <div id="batch-list" class="batch-list"></div>
+      <div class="subhead">桌签（<span id="tag-count-current">0</span>）</div>
+      <div id="tag-list" class="tag-grid"></div>
+
+      <form id="reg-form" class="reg-form" autocomplete="off">
+        <div class="subhead">给批次加详情</div>
+        <div class="row">
+          <label>搬运批次
+            <select id="batch-select" name="batchId"></select>
+          </label>
+          <label>桌签
+            <select id="tag-select" name="tagCode"></select>
+          </label>
+        </div>
+        <div class="materials-head">
+          <span>物料明细</span>
+          <button type="button" id="add-material" class="ghost small-btn">+ 添加物料</button>
+        </div>
+        <div id="materials" class="materials"></div>
+        <label class="note-label">备注
+          <textarea id="note" name="note" rows="2" placeholder="选填；断网时先登记要点"></textarea>
+        </label>
+        <div class="row actions">
+          <button type="submit" id="confirm-btn">确认登记</button>
+          <span id="offline-hint" class="muted small">断网也可登记：数据只写本地。</span>
+        </div>
+      </form>
+      <div id="reg-result" class="result" aria-live="polite"></div>
+    </section>
+
+    <section class="panel" id="records-panel">
+      <div class="panel-head">
+        <h2>已确认登记 <span id="records-count" class="count">0</span></h2>
+        <span id="records-source" class="muted"></span>
+      </div>
+      <div id="records" class="records"></div>
+    </section>
+
+    <section class="panel" id="unsaved-panel" hidden>
+      <h2>未保存的资料</h2>
+      <div id="unsaved" class="unsaved"></div>
+    </section>
+
+    <section class="panel" id="handoff-panel">
+      <div class="panel-head">
+        <h2>库房交接</h2>
+        <button type="button" id="handoff-btn">联网交接</button>
+      </div>
+      <div id="handoff-result" class="result" aria-live="polite"></div>
+    </section>
+
+    <section class="panel" id="storage-panel">
+      <div class="panel-head">
+        <h2>存储读数</h2>
+        <button type="button" id="refresh-storage" class="ghost small-btn">刷新读数</button>
+      </div>
+      <div id="storage-readout" class="storage">–</div>
+      <div id="quota-error" class="quota-error" hidden></div>
+    </section>
+  </main>
+
+  <script type="module" src="/js/bootstrap.js"></script>
+</body>
+</html>
